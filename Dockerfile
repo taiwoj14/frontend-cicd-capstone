@@ -13,6 +13,8 @@ RUN npm run build
 
 # Stage 2: Serve the application with Nginx
 FROM nginx:alpine
+# Update vulnerable Alpine packages
+RUN apk update && apk upgrade --no-cache libxml2
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 
