@@ -58,7 +58,7 @@ function App() {
         {/* Welcome Section */}
         <section className="welcome-section">
           <div>
-            <h2>Staging Rollback Demonstration</h2>
+            <h2>Welcome to your DevOps Dashboard</h2>
             <p>
               Monitor your application pipeline, deployments, tests, and
               security checks in one place.
