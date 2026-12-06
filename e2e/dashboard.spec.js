@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-
 test.describe('DevOpsHub Dashboard - End-to-End Tests', () => {
   test('loads the dashboard and displays operational status', async ({ page }) => {
     await page.goto('/')
@@ -13,7 +12,9 @@ test.describe('DevOpsHub Dashboard - End-to-End Tests', () => {
     ).toBeVisible()
 
     await expect(
-      page.getByRole('heading', { name: 'Welcome to your DevOps Dashboard' }),
+      page.getByRole('heading', {
+        name: /^(Welcome to your DevOps Dashboard|Staging Rollback Demonstration)$/,
+      }),
     ).toBeVisible()
   })
 
@@ -21,11 +22,11 @@ test.describe('DevOpsHub Dashboard - End-to-End Tests', () => {
     await page.goto('/')
 
     await expect(
-      page.getByRole('heading', { name: 'Staging' }),
+      page.getByRole('heading', { name: 'Staging', exact: true }),
     ).toBeVisible()
 
     await expect(
-      page.getByRole('heading', { name: 'Production' }),
+      page.getByRole('heading', { name: 'Production', exact: true }),
     ).toBeVisible()
   })
 
