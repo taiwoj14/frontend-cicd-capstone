@@ -141,6 +141,22 @@ The `screenshots/` directory contains numbered screenshots documenting project d
 - Netlify staging deployment
 - Staging website verification
 
+## Staging Rollback Demonstration
+
+A Git-based rollback was successfully demonstrated on the `staging` branch.
+
+The demonstration included:
+
+- Deploying a temporary dashboard heading change to the staging environment.
+- Verifying that the temporary change appeared on the staging website.
+- Updating Playwright end-to-end test assertions to support the temporary and original headings.
+- Running all four end-to-end tests successfully.
+- Reverting the temporary change using `git revert`, creating commit `fd49c3a`.
+- Pushing the revert commit to `staging` and verifying that the CI pipeline succeeded.
+- Confirming that the original dashboard heading was restored on the staging website.
+
+The rollback used Git version control to reverse the change while preserving commit history. Netlify automatically redeployed the updated staging branch. The `main` branch and production deployment were not affected.
+
 ## Learning Outcomes
 
 This project demonstrates practical experience with:
